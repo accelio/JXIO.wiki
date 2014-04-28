@@ -1,5 +1,3 @@
-**[Releases:](https://github.com/accelio/JXIO/releases)**
-
 [28 April, 2014: Release 1.1 available](#v1.1)  
 [25 February, 2014: Release 1.0 available](#v1.0)  
 
