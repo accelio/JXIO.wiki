@@ -1,1 +1,2 @@
-[[Hello World Example]]
+[[Hello World Example]]  
+[[Multi Threaded Benchmark Example]]  
