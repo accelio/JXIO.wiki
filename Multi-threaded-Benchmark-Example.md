@@ -12,7 +12,7 @@ The results on our test machine where:
 
 **Benchmark test on client side**
 
-    $./runJBenchmarkTest.py -s -a 2.2.2.3 -i 1024 -o 0
+    $./runJBenchmarkTest.py -c -a 2.2.2.3 -i 1024 -o 0
     PYTHONPATH is /usr/bin/python
     LD library is: <path to JXIO>/tests
     Compiling JAVA files....
