@@ -32,5 +32,8 @@ Shutdown server by calling [ServerPortal:close()](https://github.com/accelio/JXI
 ## Data flow
 A JXIO ClientSession will call [sendRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L166) to initiate a new request to the server. The JXIO ServerSession will receive the new request via the [onRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L66) callback and should answer via [sendResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L160) to the client any time it is ready to do so. The transaction is completed when the ClientSession receives the [onResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L66) callback.
 
+Both ClientSession and ServerSession use [Msg](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/MsgPool.java#L132)'s from the [MsgPool](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/MsgPool.java#L65) in order to send and/or receive data.  
+The MsgPool object is a native allocated buffer which is mapped to Java as a DirectByteBuffer. This buffer is RDMA capable and allows true zero copy from Java application to the wire and back to the application.
+
 Multiple requests can be issued in parallel to utilize the max transaction rate and high bandwidth the JXIO/AccelIO framework provide applications.
 Multiple ClientSession can be managed in parallel as well to manage different session and reach even high performance.
