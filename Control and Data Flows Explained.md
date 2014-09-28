@@ -1,8 +1,8 @@
-Several explanations below:
-1. [Control flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#control-flow)
-  * [Prepare the Server](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#prepare-the-server)
-  * [Initiate a New Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#initiate-a-new-session)
-  * [Closing an Active Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#closing-an-active-session)
+1. [Control flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#control-flow)  
+  * [Prepare the Server](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#prepare-the-server)  
+  * [Initiate a New Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#initiate-a-new-session)  
+  * [Closing an Active Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#closing-an-active-session)  
+  * [Server Shutdown](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#server-shutdown)  
 2. [Data flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#data-flow)
 
 JXIO is a Request-Response transaction module. And not a 1:1 replacement for TCP which is a bi-direction stream.
@@ -22,7 +22,7 @@ A ServerPortal [ServerPortal:Callbacks:onNewSession()](https://github.com/acceli
 Each side can close an active session by calling [ClientSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L203) and/or [ServerSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L128).
 Once the [SESSION_CLOSED](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventName.java#L35) event is receive the connection between the client and server is no longer active. All resource must be returned back to the JXIO objects in order to fully free release these objects and the underlings resources (native mapped DirectByteBuffers).
 
-#### Shutting down a Server
+#### Server Shutdown
 
 
 ## Data flow
