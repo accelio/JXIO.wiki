@@ -1,4 +1,4 @@
-JXIO is a Request-Response transaction module.  
+JXIO is a transaction Request-Response module.  
 It is not a replacement for TCP which is a bi-direction stream.  
 The client can sends a request which the server can answer with a response once it is ready.  
 
