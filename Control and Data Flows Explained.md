@@ -1,12 +1,15 @@
+JXIO is a Request-Response transaction module.  
+It is not a replacement for TCP which is a bi-direction stream.  
+The client can sends a request which the server can answer with a response once it is ready.  
+
+Below is a high level explanation of the control and data flows:  
+
 1. [Control flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#control-flow)  
   * [Prepare the Server](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#prepare-the-server)  
   * [Initiate a New Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#initiate-a-new-session)  
   * [Closing an Active Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#closing-an-active-session)  
   * [Server Shutdown](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#server-shutdown)  
 2. [Data flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#data-flow)
-
-JXIO is a Request-Response transaction module. And not a 1:1 replacement for TCP which is a bi-direction stream.
-The client can sends a request which the server can answer with a response once it is ready.
 
 ## Control flow
 #### Prepare the Server
