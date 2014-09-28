@@ -16,6 +16,14 @@ Multiple ClientSession can be managed in parallel as well to manage different se
 The [ServerPortal](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L123) object is the listening port for new incoming connections.
 Additional [ServerPortal](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L168) worker thread objects can be used to separate the worker threads from the main listener/balancer thread. Each worker thread require to use a ServerPortal with different port.
 
-#### Initiate a new Connection
+#### Initiate a New Session
 The [ClientSession](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L113) object initiates a connection to the main ServerPortal. 
 A ServerPortal [ServerPortal:Callbacks:onNewSession()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80) event is called and the application needs to decided if to handle this new session on this main thread and call [ServerPortal:accept()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80) or move this new session to one of the worker threads for handling and call [ServerPortal:forward()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80).
+[ClientSession:Callbacks:onSessionEstablished()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L75) is called once session establishment is complete.
+
+#### Closing an Active Session
+Each side can close an active session by calling [ClientSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L203) and/or [ServerSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L128).
+Once the [SESSION_CLOSED](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventName.java#L35) event is receive the connection between the client and server is no longer active. All resource must be returned back to the JXIO objects in order to fully free release these objects and the underlings resources (native mapped DirectByteBuffers).
+
+
+#### Shutting down a Server
