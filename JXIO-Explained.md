@@ -1,0 +1,21 @@
+Several explanations below:
+1.	Data flow
+2.	Control flow
+
+JXIO is a Request-Response transaction module. And not a 1:1 replacement for TCP which is a bi-direction stream.
+The client can sends a request which the server can answer with a response once it is ready.
+
+## Data flow
+A JXIO ClientSession will call [sendRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L166) to initiate a new request to the server. The JXIO ServerSession will receive the new request via the [onRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L66) callback and should answer via [sendResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L160) to the client any time it is ready to do so. The transaction is completed when the ClientSession receives the [onResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L66) callback.
+
+Multiple requests can be issued in parallel to utilize the max transaction rate and high bandwidth the JXIO/AccelIO framework provide applications.
+Multiple ClientSession can be managed in parallel as well to manage different session and reach even high performance.
+
+## Control flow
+#### Prepare the Server
+The [ServerPortal](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L123) object is the listening port for new incoming connections.
+Additional [ServerPortal](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L168) worker thread objects can be used to separate the worker threads from the main listener/balancer thread. Each worker thread require to use a ServerPortal with different port.
+
+#### Initiate a new Connection
+The [ClientSession](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L113) object initiates a connection to the main ServerPortal. 
+A ServerPortal [ServerPortal:Callbacks:onNewSession()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80) event is called and the application needs to decided if to handle this new session on this main thread and call [ServerPortal:accept()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80) or move this new session to one of the worker threads for handling and call [ServerPortal:forward()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L80).
