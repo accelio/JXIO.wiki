@@ -5,12 +5,6 @@ Several explanations below:
 JXIO is a Request-Response transaction module. And not a 1:1 replacement for TCP which is a bi-direction stream.
 The client can sends a request which the server can answer with a response once it is ready.
 
-## Data flow
-A JXIO ClientSession will call [sendRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L166) to initiate a new request to the server. The JXIO ServerSession will receive the new request via the [onRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L66) callback and should answer via [sendResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L160) to the client any time it is ready to do so. The transaction is completed when the ClientSession receives the [onResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L66) callback.
-
-Multiple requests can be issued in parallel to utilize the max transaction rate and high bandwidth the JXIO/AccelIO framework provide applications.
-Multiple ClientSession can be managed in parallel as well to manage different session and reach even high performance.
-
 ## Control flow
 #### Prepare the Server
 The [ServerPortal](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerPortal.java#L123) object is the listening port for new incoming connections.
@@ -25,5 +19,11 @@ A ServerPortal [ServerPortal:Callbacks:onNewSession()](https://github.com/acceli
 Each side can close an active session by calling [ClientSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L203) and/or [ServerSession:close()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L128).
 Once the [SESSION_CLOSED](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventName.java#L35) event is receive the connection between the client and server is no longer active. All resource must be returned back to the JXIO objects in order to fully free release these objects and the underlings resources (native mapped DirectByteBuffers).
 
-
 #### Shutting down a Server
+
+
+## Data flow
+A JXIO ClientSession will call [sendRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L166) to initiate a new request to the server. The JXIO ServerSession will receive the new request via the [onRequest()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L66) callback and should answer via [sendResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ServerSession.java#L160) to the client any time it is ready to do so. The transaction is completed when the ClientSession receives the [onResponse()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/ClientSession.java#L66) callback.
+
+Multiple requests can be issued in parallel to utilize the max transaction rate and high bandwidth the JXIO/AccelIO framework provide applications.
+Multiple ClientSession can be managed in parallel as well to manage different session and reach even high performance.
