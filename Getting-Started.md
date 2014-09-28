@@ -1,4 +1,4 @@
-1. Download: select a [[release|Releases]] or latest code from `git clone https://github.com/accelio/JXIO.git`
+1. Download: select a [release](https://github.com/accelio/JXIO/releases) or latest code from `git clone https://github.com/accelio/JXIO.git`
 2. Build instructions:
    * Move into folder: `cd JXIO`
    * Set JAVA_HOME: `export JAVA_HOME=/usr/java/jdk1.7.0_25/`
