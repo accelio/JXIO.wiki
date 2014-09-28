@@ -4,12 +4,18 @@ The client can sends a request which the server can answer with a response once 
 
 Below is a high level explanation of the control and data flows:  
 
-1. [Control flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#control-flow)  
+1. [Running Context](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#running-context)  
+2. [Control flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#control-flow)  
   * [Prepare the Server](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#prepare-the-server)  
   * [Initiate a New Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#initiate-a-new-session)  
   * [Closing an Active Session](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#closing-an-active-session)  
   * [Server Shutdown](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#server-shutdown)  
-2. [Data flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#data-flow)
+3. [Data flow](https://github.com/accelio/JXIO/wiki/Control-and-Data-Flows-Explained#data-flow)  
+
+## Running Context
+All progress in JXIO/Accelio is based on the application threads.
+An [EventQueueHandler](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventQueueHandler.java#L88) (a.k.a.'EQH') object represents the JXIO/AccelIO context. 
+The application must create one EQH for every thread it wants to use a JXIO object for send or receive of data. To get the JXIO engine working, the application thread should be calling [runEventLoop()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventQueueHandler.java#L88) in a blocking or partial blocking manner (with max event or time duration).  
 
 ## Control flow
 #### Prepare the Server
