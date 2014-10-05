@@ -15,7 +15,10 @@ Below is a high level explanation of the control and data flows:
 ## Running Context
 All progress in JXIO/Accelio is based on the application threads.
 An [EventQueueHandler](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventQueueHandler.java#L88) (a.k.a.'EQH') object represents the JXIO/AccelIO context. 
-The application must create one EQH for every thread it wants to use a JXIO object for send or receive of data. To get the JXIO engine working, the application thread should be calling [runEventLoop()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventQueueHandler.java#L88) in a blocking or partial blocking manner (with max event or time duration).  
+The application must create one EQH for every thread it wants to use a JXIO object for send or receive of data. To get the JXIO engine working, the application thread should be calling [runEventLoop()](https://github.com/accelio/JXIO/blob/master/src/java/com/mellanox/jxio/EventQueueHandler.java#L88) in a blocking or partial blocking manner (with max event or time duration). 
+
+#### Close Context
+Close EventQueueHandler by calling EventQueueHandler.close(). This method is synchronous and it will wait until all objects listening on EventQueueHandler will close (ClientSession, ServerSession and ServerPortal). 
 
 ## Control flow
 #### Prepare the Server
