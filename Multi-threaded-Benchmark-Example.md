@@ -5,14 +5,16 @@ This example is also used as the main JXIO data path benchmark tool.
 The example below demonstrates a scenario where the client is connected to the server on the IP
 2.2.2.3. It sends 1KB payload requests to the server and receives an “ack” of size 0 as response.
 
-The results on our test machine where:
-* average_TPS = 1110626.32
-* average_TX_BW = 1084.596015625 MB
+The results on our test machine where:  
+* average_TPS = 1110626.32  
+* average_TX_BW = 1084.596015625 MB  
 
+Shell run script: https://github.com/accelio/JXIO/blob/master/examples/runJBenchmarkTest.py  
+Source code: https://github.com/accelio/JXIO/tree/master/examples/com/mellanox/jxio/tests/benchmarks  
 
 **Benchmark test on client side**
 
-    $./runJBenchmarkTest.py -c -a 2.2.2.3 -i 1024 -o 0
+    $ example/runJBenchmarkTest.py -c -a 2.2.2.3 -i 1024 -o 0
     PYTHONPATH is /usr/bin/python
     LD library is: <path to JXIO>/tests
     Compiling JAVA files....
