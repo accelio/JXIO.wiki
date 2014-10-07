@@ -3,6 +3,9 @@ The client sends a single message to the server and exits after
 receiving the response.  
 Server waits for the next new client connection.
 
+Shell run script: https://github.com/accelio/JXIO/blob/master/examples/runHelloWorld.sh  
+Source code: https://github.com/accelio/JXIO/tree/master/examples/com/mellanox/jxio/helloworld  
+
 **"Hello World" on server side:**
 
     $ examples/runHelloWorld.sh server 56.10.10.13 6000
