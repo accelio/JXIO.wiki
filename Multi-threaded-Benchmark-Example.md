@@ -10,7 +10,7 @@ The results on our test machine where:
 * average_TX_BW = 1084.596015625 MB  
 
 Shell run script: https://github.com/accelio/JXIO/blob/master/examples/runJBenchmarkTest.py  
-Source code: https://github.com/accelio/JXIO/tree/master/examples/com/mellanox/jxio/tests/benchmarks  
+Source code: https://github.com/accelio/JXIO/tree/master/examples/org/accelio/jxio/tests/benchmarks  
 
 **Benchmark test on client side**
 
