@@ -4,7 +4,7 @@ receiving the response.
 Server waits for the next new client connection.
 
 Shell run script: https://github.com/accelio/JXIO/blob/master/examples/runHelloWorld.sh  
-Source code: https://github.com/accelio/JXIO/tree/master/examples/com/mellanox/jxio/helloworld  
+Source code: https://github.com/accelio/JXIO/tree/master/examples/org/accelio/jxio/helloworld  
 
 **"Hello World" on server side:**
 
