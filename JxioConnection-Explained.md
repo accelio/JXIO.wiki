@@ -1,1 +1,6 @@
-## JxioConnection Protocol Explained
+## JxioConnection
+
+## JxioConnectionServer
+
+## The Protocol
+* [[JxioConnection Protocol Explained]]
