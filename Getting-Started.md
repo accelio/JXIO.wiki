@@ -12,4 +12,4 @@
    * [[Inputstream and Outputstream|JxioConnection Inputstream and Outputstream]]   
 5. Use `jxio.jar` in your application: 
    * Add to classpath: `-cp "./jxio/bin/jxio.jar:./jxio/src/lib/commons-logging.jar:./jxio/src/lib/log4j-1.2.15.jar:."`
-   * Configure log4j: `-Dlog4j.configuration=./jxio/com/mellanox/jxio/log4j.properties.jxio`
+   * Configure log4j: `-Dlog4j.configuration=./jxio/org/accelio/jxio/log4j.properties.jxio`
