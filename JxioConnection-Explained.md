@@ -1,0 +1,1 @@
+## JxioConnection Protocol Explained
