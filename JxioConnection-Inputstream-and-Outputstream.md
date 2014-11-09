@@ -1,3 +1,5 @@
+Read [[JxioConnection Explained]] for more details.
+
 Clients connect to a multi-threaded server and send or recieve data.
 
 This example is also used as the main JxioConnection benchmark tool.  
