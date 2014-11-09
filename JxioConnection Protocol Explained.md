@@ -1,6 +1,7 @@
 ## JxioConnection Connection Flows
 
-JxioConnection InputStream will handle transferring of data from the server to the client. For that it will allocates multiple large (64K bytes) IN buffers JXIO MsgPool buffers.
+JxioConnection **InputStream** will handle transferring of data from the server to the client. For that it will allocates multiple large (64K bytes) IN buffers from the JXIO MsgPool.
+The **OutputStream** implementation will handle transferring of data from the client to the server. For that it will allocates multiple large (64K bytes) OUT buffers from the JXIO MsgPool.
 
 ## JxioConnection Data Flows
 
