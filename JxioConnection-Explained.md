@@ -8,7 +8,9 @@ The connection address is determined buy the URI used in the JxioConnection cons
 The URI will define the server listening IP and port. The application can concatenate additional information which it would like to pass to the server side in order to specify specific parameters per connection.
 
 ## JxioConnectionServer
-[JxioConnectionServer](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/jxioConnection/JxioConnectionServer.java) is the server side RDMA implementation, listening for incoming JXIO/AccelIO connections. It is implemented to mimic the NETTY web server, where it creates a new thread to handle each new incoming connection data flow.
+[JxioConnectionServer](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/jxioConnection/JxioConnectionServer.java) is the server side RDMA implementation, listening for incoming JXIO/AccelIO connections. It creates a new thread to handle each new incoming connection ans uses a connection caching mechanism to reduce memoty footprint and improve connection establishment time.
+On server creation user should supply an implementation for JxioConnectionServer.Callbacks interface.
+One callback will be invoked on each new connection, depanding on the stream type. Once out of the callback scope the connection will be closed.
 
 
 ## The Protocol
