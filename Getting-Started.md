@@ -16,5 +16,8 @@
    * [[Inputstream and Outputstream|JxioConnection Inputstream and Outputstream]]   
 
 ##### 5. Use `jxio.jar` in your application: 
+* Maven application:
+   * [How to add JXIO to Maven](https://github.com/accelio/JXIO/wiki/How-to-add-JXIO-to-Maven)
+* Non Maven application: 
    * Add to classpath: `-cp "./jxio/bin/jxio.jar:./jxio/src/lib/commons-logging.jar:./jxio/src/lib/log4j-1.2.15.jar:."`
    * Configure log4j: `-Dlog4j.configuration=./jxio/org/accelio/jxio/log4j.properties.jxio`
