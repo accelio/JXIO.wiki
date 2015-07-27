@@ -1,6 +1,7 @@
 ## JxioConnection
 [JxioConnection](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/jxioConnection/JxioConnection.java) class provides RDMA end-point connectivity implemented on top of JXIO/AccelIO.
 An application developer can use the InputStream and OutputStream impl provided by the JxioConnection classes to achieve RDMA send and receive from Java.
+JXIO maps the Java data transfers commands to RDMA READ/WRITE operations when message size is larger than 512 bytes. Else it will use RDMA SEND/RECV operations.
 
 JxioConnection instance manages each stream direction separately. Meaning each InputStream and/or OutputStream are thread safe and each send/receive flow have their own MsgPool buffers and their own JXIO EventQueueHandle.
 
