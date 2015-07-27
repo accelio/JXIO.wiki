@@ -40,7 +40,8 @@ Shutdown server by calling [ServerPortal:close()](https://github.com/accelio/JXI
 
 ## MsgPool and Msg
 Both ClientSession and ServerSession use [Msg](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/Msg.java)'s from the [MsgPool](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/MsgPool.java) in order to send and/or receive data.  
-The MsgPool object is a native allocated buffer which is mapped to Java as a DirectByteBuffer. This buffer is RDMA capable and allows true zero copy from Java application to the wire and back to the application. JXIO maps the Java data transfers commands to RDMA READ/WRITE operations when message size is larger than 512 bytes. Else it will use RDMA SEND/RECV operations.
+The MsgPool object is a native allocated buffer which is mapped to Java as a DirectByteBuffer. This buffer is RDMA capable and allows true zero copy from Java application to the wire and back to the application.  
+JXIO maps the Java data transfers commands to RDMA READ/WRITE operations when message size is larger than 512 bytes. Else it will use RDMA SEND/RECV operations.
 
 ## Data flow
 A JXIO ClientSession will call [sendRequest()](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/ClientSession.java#L166) to initiate a new request to the server. The JXIO ServerSession will receive the new request via the [onRequest()](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/ServerSession.java#L66) callback and should answer via [sendResponse()](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/ServerSession.java#L160) to the client any time it is ready to do so. The transaction is completed when the ClientSession receives the [onResponse()](https://github.com/accelio/JXIO/blob/master/src/java/org/accelio/jxio/ClientSession.java#L66) callback.
